@@ -33,7 +33,7 @@ $("start").disabled=game.phase!=="prep"||!!overlay;$("start").textContent=game.p
 $("pause").disabled=game.phase!=="fight"||!!overlay;$("pause").textContent=paused?"계속 진행":"일시정지";$("speed").textContent=speed+"× 속도";
 $("pulse").disabled=game.phase!=="fight"||game.skill>0||!game.enemies.length||paused||!!overlay;$("pulse").textContent=game.skill>0?"EMP "+Math.ceil(game.skill)+"초":"EMP 충격파";
 $("castle").textContent="성벽 보강 · "+(160+game.castleLevel*100)+"G";$("castle").disabled=game.gold<160+game.castleLevel*100||!["fight","prep"].includes(game.phase)||!!overlay;
-const boss=game.enemies.find(e=>e.key==="boss"&&!e.dead);$("boss").hidden=!boss;if(boss){$("bosslabel").textContent="BOSS · "+E.boss.name+" / "+(boss.phase?"폭주":"1단계")+" / "+Math.ceil(boss.hp)+" HP";$("bossfill").style.width=Math.max(0,boss.hp/boss.max*100)+"%"}
+const boss=game.enemies.find(e=>e.key==="boss"&&!e.dead);$("boss").hidden=!boss;if(boss){$("bosslabel").textContent="BOSS · "+boss.bossKind+" / "+(boss.phase?"폭주":"1단계")+" / "+Math.ceil(boss.hp)+" HP";$("bossfill").style.width=Math.max(0,boss.hp/boss.max*100)+"%"}
 $("progress").style.width=(game.best/30*100)+"%";
 if(game.best>best){best=game.best;try{localStorage.setItem("kg2-best",String(best))}catch{}}
 $("record").textContent="최고 기록: "+best+"웨이브 방어";
